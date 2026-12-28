@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicReference
 data class KeyVerificationResult(
     val isValid: Boolean,
     val message: String,
-    val workingModel: String = "gemini-2.5-flash",
+    val workingModel: String = "gemini-3.8-flash",
     val httpCode: Int = 0
 )
 
@@ -67,9 +67,9 @@ class GeminiClient {
         .build()
 
     private val defaultModelChain = listOf(
+        "gemini-3.8-flash",
         "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-2.0-flash"
+        "gemini-2.5-flash-lite"
     )
 
     /**
@@ -394,8 +394,12 @@ class GeminiClient {
 
     private fun buildModelOrder(preferredModel: String): List<String> {
         val validPreferred = preferredModel.trim()
-            .takeIf { it.isNotEmpty() && !it.startsWith("gemini-1.5-") }
-        return listOfNotNull(validPreferred).plus(defaultModelChain).distinct()
+            .takeIf {
+                it.isNotEmpty() &&
+                it != "gemini-2.0-flash" &&
+                !it.startsWith("gemini-1.5-")
+            }
+        return (defaultModelChain + listOfNotNull(validPreferred)).distinct()
     }
 
     /**
@@ -466,15 +470,24 @@ class GeminiClient {
         includeThinkingConfig: Boolean = true
     ): String {
         val genConfig = JSONObject().apply {
-            put("temperature", 0.9)
-            put("topP", 0.95)
+            if (!modelName.startsWith("gemini-3.8-flash")) {
+                put("temperature", 0.9)
+                put("topP", 0.95)
+            }
             put("maxOutputTokens", 512)
             if (includeJsonMimeType) {
                 put("responseMimeType", "application/json")
             }
             // Keep gemini-2.5-flash snappy and avoid consuming output token budget on hidden thinking
-            if (includeThinkingConfig && modelName.startsWith("gemini-2.5-flash")) {
-                put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+            if (includeThinkingConfig) {
+                when {
+                    modelName.startsWith("gemini-3.") -> {
+                        put("thinkingConfig", JSONObject().put("thinkingLevel", "LOW"))
+                    }
+                    modelName.startsWith("gemini-2.5-") -> {
+                        put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+                    }
+                }
             }
         }
 

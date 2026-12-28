@@ -30,7 +30,7 @@ data class CompanionPreferences(
     val autoMoodEnabled: Boolean = true,
     val affectionLevel: Int = 78,
     val dramaLevel: Int = 65,
-    val preferredModel: String = "gemini-2.5-flash",
+    val preferredModel: String = "gemini-3.8-flash",
     val updateServerUrl: String = "",
     val dismissedUpdateVersionCode: Int = 0
 )
@@ -75,7 +75,7 @@ class PreferencesRepository(private val context: Context) {
             autoMoodEnabled = prefs[Keys.AUTO_MOOD_ENABLED] ?: true,
             affectionLevel = prefs[Keys.AFFECTION_LEVEL] ?: 78,
             dramaLevel = prefs[Keys.DRAMA_LEVEL] ?: 65,
-            preferredModel = prefs[Keys.PREFERRED_MODEL] ?: "gemini-2.5-flash",
+            preferredModel = prefs[Keys.PREFERRED_MODEL] ?: "gemini-3.8-flash",
             updateServerUrl = prefs[Keys.UPDATE_SERVER_URL].orEmpty(),
             dismissedUpdateVersionCode = prefs[Keys.DISMISSED_UPDATE_CODE] ?: 0
         )
