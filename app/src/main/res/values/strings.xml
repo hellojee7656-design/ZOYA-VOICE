@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Zoya Voice</string>
+    <string name="notification_listener_description">Reads incoming message notifications so your voice assistant can announce who messaged you and send replies after your confirmation.</string>
+    <string name="accessibility_channel_name">Incoming Message Alerts</string>
+    <string name="voice_service_channel_name">Wake Name Listener</string>
+    <string name="voice_service_channel_desc">Keeps wake-name listening clearly active when enabled so you can call your assistant hands-free.</string>
+    <string name="nav_home">Voice</string>
+    <string name="nav_inbox">Messages</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_settings">Settings</string>
+    <string name="setup_title">Activate Your AI Agent</string>
+    <string name="setup_subtitle">Set your name, choose her wake name, and verify your Gemini API key to start.</string>
+    <string name="setup_user_name_label">Your Name</string>
+    <string name="setup_api_key_label">Gemini API Key (Required)</string>
+    <string name="setup_wake_name_label">Assistant Wake Name</string>
+    <string name="setup_save_continue">Verify Key &amp; Activate</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Zoya Voice",
+  "description": "Personal voice companion with custom wake word, natural Roman Urdu chat, emotional girlfriend persona, voice changer, offline resilience, and hands-free Android mobile actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
